@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#25D366">
+<meta name="description" content="NDi - Formulaire de collecte de données">
+<title>NDi — Collecte de Données</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    min-height: 100vh;
+    padding: 16px;
+    color: #333;
+  }
+  .container {
+    max-width: 520px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  }
+  .logo {
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .logo-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: #fff;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    padding: 10px 22px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(37,211,102,0.4);
+  }
+  h1 {
+    text-align: center;
+    color: #128C7E;
+    font-size: 1.15rem;
+    margin-top: 12px;
+    margin-bottom: 4px;
+  }
+  .subtitle {
+    text-align: center;
+    color: #666;
+    font-size: 0.82rem;
+    margin-bottom: 22px;
+  }
+  .form-group { margin-bottom: 14px; }
+  label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #444;
+    margin-bottom: 6px;
+  }
+  input, select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid #ddd;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    background: #f9f9f9;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  input:focus, select:focus {
+    outline: none;
+    border-color: #25D366;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(37,211,102,0.15);
+  }
+  .row { display: flex; gap: 10px; }
+  .row > .form-group { flex: 1; }
+  .section-title {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #128C7E;
+    font-weight: 700;
+    margin: 22px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #e8f5e9;
+  }
+  .btn-whatsapp {
+    width: 100%;
+    padding: 15px;
+    background: #25D366;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 4px 12px rgba(37,211,102,0.4);
+    transition: all 0.2s;
+  }
+  .btn-whatsapp:hover { background: #1ebe5d; transform: translateY(-2px); }
+  .btn-whatsapp:active { transform: translateY(0); }
+  .btn-reset {
+    width: 100%;
+    padding: 11px;
+    background: transparent;
+    color: #888;
+    border: 1.5px solid #ddd;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    margin-top: 10px;
+    cursor: pointer;
+  }
+  .required { color: #e53935; }
+  .hint { font-size: 0.72rem; color: #888; margin-top: 4px; }
+  .footer {
+    text-align: center;
+    font-size: 0.72rem;
+    color: #aaa;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="logo"><span class="logo-badge">NDi</span></div>
+  <h1>Collecte de Données</h1>
+  <p class="subtitle">Remplissez le formulaire puis envoyez via WhatsApp</p>
+
+  <form id="dataForm">
+
+    <!-- ===== IDENTITÉ ===== -->
+    <div class="section-title">Informations personnelles</div>
+
+    <div class="row">
+      <div class="form-group">
+        <label>Nom <span class="required">*</span></label>
+        <input type="text" id="nom" required placeholder="Ex: DUPONT">
+      </div>
+      <div class="form-group">
+        <label>Prénom <span class="required">*</span></label>
+        <input type="text" id="prenom" required placeholder="Ex: Jean">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label>Âge <span class="required">*</span></label>
+        <input type="number" id="age" required min="1" max="120" placeholder="Ex: 35">
+      </div>
+      <div class="form-group">
+        <label>Sexe <span class="required">*</span></label>
+        <select id="sexe" required>
+          <option value="">-- Choisir --</option>
+          <option value="Masculin">Masculin</option>
+          <option value="Féminin">Féminin</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- ===== LOCALISATION ===== -->
+    <div class="section-title">Localisation & Activité</div>
+
+    <div class="form-group">
+      <label>Originaire de <span class="required">*</span></label>
+      <input type="text" id="origine" required placeholder="Ville / Région d'origine">
+    </div>
+
+    <div class="form-group">
+      <label>Zone / Localité <span class="required">*</span></label>
+      <input type="text" id="zone" required placeholder="Zone ou localité actuelle">
+    </div>
+
+    <div class="form-group">
+      <label>Secteur d'activité <span class="required">*</span></label>
+      <input type="text" id="secteur" required placeholder="Ex: Commerce, Santé, Éducation...">
+    </div>
+
+    <!-- ===== FOYER ===== -->
+    <div class="section-title">Foyer & Jeunes dans la maison</div>
+
+    <div class="form-group">
+      <label>Quantité de personnes dans la maison <span class="required">*</span></label>
+      <input type="number" id="personnesMaison" required min="1" placeholder="Ex: 5">
+    </div>
+
+    <div class="form-group">
+      <label>Y a-t-il des enfants / jeunes dans la maison ? <span class="required">*</span></label>
+      <select id="aDesJeunes" required onchange="toggleJeunes()">
+        <option value="">-- Choisir --</option>
+        <option value="Oui">Oui</option>
+        <option value="Non">Non</option>
+      </select>
+    </div>
+
+    <div id="blocJeunes" style="display:none;">
+      <div class="form-group">
+        <label>Nombre total de jeunes/enfants (0 – 25 ans) <span class="required">*</span></label>
+        <input type="number" id="nbJeunes" min="1" value="1" oninput="calculTotalJeunes()">
+      </div>
+
+      <p class="hint" style="margin-bottom:8px;">Détail par tranche d'âge :</p>
+
+      <div class="row">
+        <div class="form-group">
+          <label>👶 Bébés (0–2 ans)</label>
+          <input type="number" id="bebe" min="0" value="0" oninput="calculTotalJeunes()">
+        </div>
+        <div class="form-group">
+          <label>🧒 Enfants (3–12 ans)</label>
+          <input type="number" id="enfant" min="0" value="0" oninput="calculTotalJeunes()">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="form-group">
+          <label>🧑 Ados (13–17 ans)</label>
+          <input type="number" id="ado" min="0" value="0" oninput="calculTotalJeunes()">
+        </div>
+        <div class="form-group">
+          <label>🧑‍🎓 Jeunes adultes (18–25 ans)</label>
+          <input type="number" id="jeuneAdulte" min="0" value="0" oninput="calculTotalJeunes()">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="form-group">
+          <label>👧 Combien de filles</label>
+          <input type="number" id="nbFilles" min="0" value="0">
+        </div>
+        <div class="form-group">
+          <label>👦 Combien de garçons</label>
+          <input type="number" id="nbGarcons" min="0" value="0">
+        </div>
+      </div>
+
+      <p class="hint" id="jeunesHint">Le total des tranches doit correspondre au nombre total de jeunes.</p>
+    </div>
+
+    <div class="form-group" style="margin-top:16px;">
+      <label>Statut du logement <span class="required">*</span></label>
+      <select id="statutLogement" required>
+        <option value="">-- Choisir --</option>
+        <option value="Locataire">Locataire</option>
+        <option value="Propriétaire">Propriétaire</option>
+      </select>
+    </div>
+
+    <button type="submit" class="btn-whatsapp">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      Envoyer via WhatsApp
+    </button>
+    <button type="button" class="btn-reset" onclick="resetForm()">🔄 Réinitialiser</button>
+  </form>
+
+  <p class="footer">NDi © 2026 — Collecte de données</p>
+</div>
+
+<script>
+/* ============================================
+   ⚙️ CONFIGURATION
+   ============================================ */
+// 👉 REMPLACEZ par votre numéro WhatsApp (format international, SANS + ni espaces)
+// Exemples : Haïti = 509XXXXXXXX | France = 33XXXXXXXXX | USA = 1XXXXXXXXXX
+const WHATSAPP_NUMBER = "50900000000";
+
+/* ============================================
+   FONCTIONS UI
+   ============================================ */
+function toggleJeunes() {
+  const val = document.getElementById('aDesJeunes').value;
+  document.getElementById('blocJeunes').style.display = (val === 'Oui') ? 'block' : 'none';
+}
+
+function calculTotalJeunes() {
+  const nbJeunes = parseInt(document.getElementById('nbJeunes').value) || 0;
+  const bebe = parseInt(document.getElementById('bebe').value) || 0;
+  const enfant = parseInt(document.getElementById('enfant').value) || 0;
+  const ado = parseInt(document.getElementById('ado').value) || 0;
+  const jeuneAdulte = parseInt(document.getElementById('jeuneAdulte').value) || 0;
+
+  const totalTranches = bebe + enfant + ado + jeuneAdulte;
+  const hint = document.getElementById('jeunesHint');
+
+  if (totalTranches > 0 && totalTranches !== nbJeunes) {
+    hint.textContent = `⚠️ Total tranches = ${totalTranches}, mais total déclaré = ${nbJeunes}`;
+    hint.style.color = '#e53935';
+  } else {
+    hint.textContent = 'Le total des tranches doit correspondre au nombre total de jeunes.';
+    hint.style.color = '#888';
+  }
+}
+
+function resetForm() {
+  document.getElementById('dataForm').reset();
+  document.getElementById('blocJeunes').style.display = 'none';
+  document.getElementById('jeunesHint').textContent = 'Le total des tranches doit correspondre au nombre total de jeunes.';
+  document.getElementById('jeunesHint').style.color = '#888';
+}
+
+/* ============================================
+   SOUMISSION → WHATSAPP
+   ============================================ */
+document.getElementById('dataForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const data = {
+    nom: document.getElementById('nom').value.trim(),
+    prenom: document.getElementById('prenom').value.trim(),
+    age: document.getElementById('age').value,
+    sexe: document.getElementById('sexe').value,
+    origine: document.getElementById('origine').value.trim(),
+    zone: document.getElementById('zone').value.trim(),
+    secteur: document.getElementById('secteur').value.trim(),
+    personnesMaison: document.getElementById('personnesMaison').value,
+    statutLogement: document.getElementById('statutLogement').value
+  };
+
+  const aDesJeunes = document.getElementById('aDesJeunes').value;
+  let blocJeunesTxt = '';
+
+  if (aDesJeunes === 'Oui') {
+    const nbJeunes = document.getElementById('nbJeunes').value || '0';
+    const bebe = document.getElementById('bebe').value || '0';
+    const enfant = document.getElementById('enfant').value || '0';
+    const ado = document.getElementById('ado').value || '0';
+    const jeuneAdulte = document.getElementById('jeuneAdulte').value || '0';
+    const nbFilles = document.getElementById('nbFilles').value || '0';
+    const nbGarcons = document.getElementById('nbGarcons').value || '0';
+
+    blocJeunesTxt =
+`
+• Présence de jeunes : Oui
+• Nombre total de jeunes (0–25 ans) : ${nbJeunes}
+   - Bébés (0–2) : ${bebe}
+   - Enfants (3–12) : ${enfant}
+   - Ados (13–17) : ${ado}
+   - Jeunes adultes (18–25) : ${jeuneAdulte}
+   - Filles : ${nbFilles}
+   - Garçons : ${nbGarcons}`;
+  } else {
+    blocJeunesTxt = `\n• Présence de jeunes : Non`;
+  }
+
+  const message =
+`📋 *NDi — FICHE DE COLLECTE*
+
+👤 *IDENTITÉ*
+• Nom : ${data.nom}
+• Prénom : ${data.prenom}
+• Âge : ${data.age} ans
+• Sexe : ${data.sexe}
+
+📍 *LOCALISATION*
+• Originaire de : ${data.origine}
+• Zone / Localité : ${data.zone}
+• Secteur d'activité : ${data.secteur}
+
+🏠 *FOYER*
+• Personnes dans la maison : ${data.personnesMaison}${blocJeunesTxt}
+• Statut du logement : ${data.statutLogement}
+
+───────────────
+🕒 ${new Date().toLocaleString('fr-FR')}`;
+
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  window.open(url, '_blank');
+});
+
+/* ============================================
+   PWA : enregistrement du Service Worker
+   ============================================ */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(err => console.log('SW error:', err));
+  });
+}
+</script>
+</body>
+  </html>
