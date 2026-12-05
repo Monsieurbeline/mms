@@ -3,89 +3,163 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#25D366">
-<meta name="description" content="NDi - Formulaire de collecte de données">
-<title>NDi — Collecte de Données</title>
+<meta name="theme-color" content="#0a4d68">
+<meta name="description" content="NDi — Fiche d'information et d'évaluation des besoins du ménage">
+<title>NDi — Bati Lanmou | Fiche d'évaluation</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    background: linear-gradient(135deg, #0a4d68 0%, #088395 100%);
     min-height: 100vh;
     padding: 16px;
     color: #333;
   }
   .container {
-    max-width: 520px;
+    max-width: 620px;
     margin: 0 auto;
     background: #fff;
     border-radius: 16px;
-    padding: 24px;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    padding: 22px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.25);
   }
-  .logo { text-align: center; margin-bottom: 8px; }
+  .header {
+    text-align: center;
+    padding-bottom: 14px;
+    border-bottom: 3px solid #088395;
+    margin-bottom: 16px;
+  }
   .logo-badge {
     display: inline-block;
-    background: linear-gradient(135deg, #25D366, #128C7E);
+    background: linear-gradient(135deg, #0a4d68, #088395);
     color: #fff;
-    font-size: 1.6rem;
+    font-size: 1.5rem;
     font-weight: 800;
     letter-spacing: 2px;
-    padding: 10px 22px;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(37,211,102,0.4);
+    padding: 8px 20px;
+    border-radius: 10px;
   }
-  h1 {
-    text-align: center;
-    color: #128C7E;
-    font-size: 1.15rem;
-    margin-top: 12px;
-    margin-bottom: 4px;
+  .header h1 {
+    font-size: 0.95rem;
+    color: #0a4d68;
+    margin-top: 10px;
+    line-height: 1.4;
   }
-  .subtitle {
-    text-align: center;
-    color: #666;
-    font-size: 0.82rem;
-    margin-bottom: 22px;
+  .header .program {
+    font-size: 0.75rem;
+    color: #088395;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+  .intro {
+    background: #e6f7f9;
+    border-left: 4px solid #088395;
+    padding: 10px 12px;
+    font-size: 0.8rem;
+    color: #0a4d68;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    line-height: 1.5;
+  }
+  .section-title {
+    font-size: 0.85rem;
+    background: #0a4d68;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    margin: 22px 0 14px;
+    letter-spacing: 0.5px;
   }
   .form-group { margin-bottom: 14px; }
   label {
     display: block;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: 600;
-    color: #444;
+    color: #333;
     margin-bottom: 6px;
+    line-height: 1.4;
   }
-  input, select {
+  input[type="text"], input[type="number"], input[type="date"], input[type="tel"], select, textarea {
     width: 100%;
-    padding: 11px 14px;
-    border: 1.5px solid #ddd;
-    border-radius: 10px;
-    font-size: 0.95rem;
-    background: #f9f9f9;
-    transition: all 0.2s;
+    padding: 10px 12px;
+    border: 1.5px solid #cfd8dc;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    background: #fafafa;
     font-family: inherit;
+    transition: all 0.2s;
   }
-  input:focus, select:focus {
+  input:focus, select:focus, textarea:focus {
     outline: none;
-    border-color: #25D366;
+    border-color: #088395;
     background: #fff;
-    box-shadow: 0 0 0 3px rgba(37,211,102,0.15);
+    box-shadow: 0 0 0 3px rgba(8,131,149,0.15);
   }
-  .row { display: flex; gap: 10px; }
-  .row > .form-group { flex: 1; }
-  .section-title {
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: #128C7E;
-    font-weight: 700;
-    margin: 22px 0 10px;
-    padding-bottom: 6px;
-    border-bottom: 2px solid #e8f5e9;
+  textarea { resize: vertical; min-height: 60px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .row > .form-group { flex: 1; min-width: 140px; }
+  .required { color: #e53935; }
+  .hint { font-size: 0.72rem; color: #78909c; margin-top: 4px; font-style: italic; }
+
+  /* Options checkboxes / radios */
+  .options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
   }
+  .option {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f5f7fa;
+    border: 1.5px solid #cfd8dc;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .option:hover { border-color: #088395; background: #e6f7f9; }
+  .option input { margin: 0; accent-color: #088395; }
+  .option.checked {
+    background: #088395;
+    border-color: #088395;
+    color: #fff;
+  }
+  .option.checked input { accent-color: #fff; }
+
+  /* Num inputs inline */
+  .num-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .num-item {
+    flex: 1;
+    min-width: 130px;
+    background: #f5f7fa;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1.5px solid #e0e0e0;
+  }
+  .num-item label {
+    font-size: 0.75rem;
+    margin-bottom: 4px;
+    color: #455a64;
+  }
+  .num-item input {
+    padding: 6px 8px;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
   .btn-whatsapp {
     width: 100%;
     padding: 15px;
@@ -96,7 +170,7 @@
     font-size: 1.05rem;
     font-weight: 700;
     cursor: pointer;
-    margin-top: 22px;
+    margin-top: 24px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -117,265 +191,435 @@
     margin-top: 10px;
     cursor: pointer;
   }
-  .required { color: #e53935; }
-  .hint { font-size: 0.72rem; color: #888; margin-top: 4px; }
   .footer {
     text-align: center;
-    font-size: 0.72rem;
-    color: #aaa;
+    font-size: 0.7rem;
+    color: #90a4ae;
     margin-top: 20px;
+    font-style: italic;
+    line-height: 1.5;
   }
+  .warning {
+    background: #fff3e0;
+    border-left: 4px solid #ff9800;
+    padding: 10px 12px;
+    font-size: 0.78rem;
+    color: #e65100;
+    border-radius: 6px;
+    margin-top: 16px;
+    line-height: 1.5;
+  }
+  .consent-box {
+    background: #f1f8e9;
+    border: 1.5px solid #8bc34a;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 12px;
+  }
+  .consent-box label { font-weight: 600; color: #33691e; }
 </style>
 </head>
 <body>
 <div class="container">
-  <div class="logo"><span class="logo-badge">NDi</span></div>
-  <h1>Collecte de Données</h1>
-  <p class="subtitle">Remplissez le formulaire puis envoyez via WhatsApp</p>
+
+  <!-- EN-TÊTE -->
+  <div class="header">
+    <span class="logo-badge">NDi</span>
+    <h1>Fiche d'information et d'évaluation des besoins du ménage</h1>
+    <p class="program">Christmas Deal · Bati Lanmou</p>
+  </div>
+
+  <div class="intro">
+    <strong>Objectif :</strong> recueillir avec respect et discrétion des informations sur la composition du foyer, ses conditions de vie et ses besoins prioritaires afin d'orienter équitablement l'accompagnement disponible. <em>Répondre à cette fiche ne garantit pas automatiquement l'attribution d'une aide.</em>
+  </div>
 
   <form id="dataForm">
 
-    <!-- ===== IDENTITÉ ===== -->
-    <div class="section-title">Informations personnelles</div>
-
-    <div class="row">
-      <div class="form-group">
-        <label>Nom <span class="required">*</span></label>
-        <input type="text" id="nom" required placeholder="Ex: DUPONT">
-      </div>
-      <div class="form-group">
-        <label>Prénom <span class="required">*</span></label>
-        <input type="text" id="prenom" required placeholder="Ex: Jean">
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="form-group">
-        <label>Âge <span class="required">*</span></label>
-        <input type="number" id="age" required min="1" max="120" placeholder="Ex: 35">
-      </div>
-      <div class="form-group">
-        <label>Sexe <span class="required">*</span></label>
-        <select id="sexe" required>
-          <option value="">-- Choisir --</option>
-          <option value="Masculin">Masculin</option>
-          <option value="Féminin">Féminin</option>
-        </select>
-      </div>
-    </div>
-
-    <!-- ===== LOCALISATION ===== -->
-    <div class="section-title">Localisation & Activité</div>
+    <!-- ========== A. IDENTIFICATION ========== -->
+    <div class="section-title">A. Identification du foyer</div>
 
     <div class="form-group">
-      <label>Originaire de <span class="required">*</span></label>
-      <input type="text" id="origine" required placeholder="Ville / Région d'origine">
+      <label>Code du dossier <span class="hint">(réservé à NDi)</span></label>
+      <input type="text" id="codeDossier" placeholder="Ex: NDI-2026-001">
     </div>
 
     <div class="form-group">
-      <label>Zone / Localité <span class="required">*</span></label>
-      <input type="text" id="zone" required placeholder="Zone ou localité actuelle">
+      <label>Date de visite</label>
+      <input type="date" id="dateVisite">
     </div>
 
     <div class="form-group">
-      <label>Secteur d'activité <span class="required">*</span></label>
-      <input type="text" id="secteur" required placeholder="Ex: Commerce, Santé, Éducation...">
-    </div>
-
-    <!-- ===== FOYER ===== -->
-    <div class="section-title">Foyer & Jeunes dans la maison</div>
-
-    <div class="form-group">
-      <label>Quantité de personnes dans la maison <span class="required">*</span></label>
-      <input type="number" id="personnesMaison" required min="1" placeholder="Ex: 5">
+      <label>Nom de la personne rencontrée</label>
+      <input type="text" id="nomRencontre" placeholder="Nom complet">
     </div>
 
     <div class="form-group">
-      <label>Y a-t-il des enfants / jeunes dans la maison ? <span class="required">*</span></label>
-      <select id="aDesJeunes" required onchange="toggleJeunes()">
-        <option value="">-- Choisir --</option>
-        <option value="Oui">Oui</option>
-        <option value="Non">Non</option>
-      </select>
+      <label>Téléphone <span class="hint">(facultatif)</span></label>
+      <input type="tel" id="telephone" placeholder="+509 ...">
     </div>
 
-    <div id="blocJeunes" style="display:none;">
-      <div class="form-group">
-        <label>Nombre total de jeunes/enfants (0 – 25 ans) <span class="required">*</span></label>
-        <input type="number" id="nbJeunes" min="1" value="1" oninput="calculTotalJeunes()">
-      </div>
-
-      <p class="hint" style="margin-bottom:8px;">Détail par tranche d'âge :</p>
-
-      <div class="row">
-        <div class="form-group">
-          <label>👶 Bébés (0–2 ans)</label>
-          <input type="number" id="bebe" min="0" value="0" oninput="calculTotalJeunes()">
-        </div>
-        <div class="form-group">
-          <label>🧒 Enfants (3–12 ans)</label>
-          <input type="number" id="enfant" min="0" value="0" oninput="calculTotalJeunes()">
-        </div>
-      </div>
-
-      <div class="row">
-        <div class="form-group">
-          <label>🧑 Ados (13–17 ans)</label>
-          <input type="number" id="ado" min="0" value="0" oninput="calculTotalJeunes()">
-        </div>
-        <div class="form-group">
-          <label>🧑‍🎓 Jeunes adultes (18–25 ans)</label>
-          <input type="number" id="jeuneAdulte" min="0" value="0" oninput="calculTotalJeunes()">
-        </div>
-      </div>
-
-      <div class="row">
-        <div class="form-group">
-          <label>👧 Combien de filles</label>
-          <input type="number" id="nbFilles" min="0" value="0">
-        </div>
-        <div class="form-group">
-          <label>👦 Combien de garçons</label>
-          <input type="number" id="nbGarcons" min="0" value="0">
-        </div>
-      </div>
-
-      <p class="hint" id="jeunesHint">Le total des tranches doit correspondre au nombre total de jeunes.</p>
+    <div class="form-group">
+      <label>Localité / quartier</label>
+      <input type="text" id="localite" placeholder="Zone ou quartier">
     </div>
 
-    <div class="form-group" style="margin-top:16px;">
-      <label>Statut du logement <span class="required">*</span></label>
-      <select id="statutLogement" required>
-        <option value="">-- Choisir --</option>
-        <option value="Locataire">Locataire</option>
-        <option value="Propriétaire">Propriétaire</option>
-      </select>
+    <div class="form-group">
+      <label>Adresse ou repère <span class="hint">(facultatif)</span></label>
+      <input type="text" id="adresse" placeholder="Adresse / point de repère">
     </div>
 
+    <div class="form-group">
+      <label>Personne qui remplit la fiche</label>
+      <input type="text" id="enqueteur" placeholder="Nom de l'enquêteur">
+    </div>
+
+    <div class="form-group">
+      <label>Lien avec le foyer</label>
+      <input type="text" id="lienFoyer" placeholder="Ex: Agent NDi, bénévole...">
+    </div>
+
+    <!-- ========== B. COMPOSITION ========== -->
+    <div class="section-title">B. Composition du foyer</div>
+
+    <div class="form-group">
+      <label>1. Combien de personnes vivent habituellement dans ce foyer ?</label>
+      <div class="options" data-group="nbPersonnes">
+        <label class="option"><input type="radio" name="nbPersonnes" value="1–2"> 1–2</label>
+        <label class="option"><input type="radio" name="nbPersonnes" value="3–4"> 3–4</label>
+        <label class="option"><input type="radio" name="nbPersonnes" value="5–6"> 5–6</label>
+        <label class="option"><input type="radio" name="nbPersonnes" value="7 ou plus"> 7 ou plus</label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>2. Parmi elles, combien y a-t-il de :</label>
+      <div class="num-row">
+        <div class="num-item">
+          <label>👶 Enfants 0–5 ans</label>
+          <input type="number" id="enfants0_5" min="0" value="0">
+        </div>
+        <div class="num-item">
+          <label>🧒 Enfants 6–17 ans</label>
+          <input type="number" id="enfants6_17" min="0" value="0">
+        </div>
+      </div>
+      <div class="num-row">
+        <div class="num-item">
+          <label>👨 Adultes</label>
+          <input type="number" id="adultes" min="0" value="0">
+        </div>
+        <div class="num-item">
+          <label>👴 Personnes 60 ans ou +</label>
+          <input type="number" id="seniors" min="0" value="0">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>3. Y a-t-il une personne qui nécessite une aide quotidienne particulière ?</label>
+      <div class="options" data-group="aideQuotidienne">
+        <label class="option"><input type="radio" name="aideQuotidienne" value="Oui"> Oui</label>
+        <label class="option"><input type="radio" name="aideQuotidienne" value="Non"> Non</label>
+        <label class="option"><input type="radio" name="aideQuotidienne" value="Préfère ne pas répondre"> Préfère ne pas répondre</label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Si oui, précisez uniquement ce qui est utile pour adapter l'aide :</label>
+      <textarea id="aideDetails" placeholder="Sans demander de diagnostic médical"></textarea>
+    </div>
+
+    <!-- ========== C. RESSOURCES ========== -->
+    <div class="section-title">C. Ressources et situation économique</div>
+
+    <div class="form-group">
+      <label>4. Quelles sont les principales sources de ressources du foyer ?</label>
+      <div class="options" data-group="sourcesRessources" data-multi="true">
+        <label class="option"><input type="checkbox" name="sourcesRessources" value="Travail régulier"> Travail régulier</label>
+        <label class="option"><input type="checkbox" name="sourcesRessources" value="Activités occasionnelles"> Activités occasionnelles</label>
+        <label class="option"><input type="checkbox" name="sourcesRessources" value="Aide de proches"> Aide de proches</label>
+        <label class="option"><input type="checkbox" name="sourcesRessources" value="Aide d'organismes"> Aide d'organismes</label>
+        <label class="option"><input type="checkbox" name="sourcesRessources" value="Aucune ressource régulière"> Aucune ressource régulière</label>
+      </div>
+      <input type="text" id="sourcesAutre" placeholder="Autre (précisez)" style="margin-top:8px;">
+    </div>
+
+    <div class="form-group">
+      <label>5. Les ressources du foyer sont-elles généralement :</label>
+      <div class="options" data-group="regulariteRessources">
+        <label class="option"><input type="radio" name="regulariteRessources" value="Assez régulières"> Assez régulières</label>
+        <label class="option"><input type="radio" name="regulariteRessources" value="Variables / irrégulières"> Variables / irrégulières</label>
+        <label class="option"><input type="radio" name="regulariteRessources" value="Très limitées"> Très limitées</label>
+        <label class="option"><input type="radio" name="regulariteRessources" value="Inexistantes actuellement"> Inexistantes</label>
+        <label class="option"><input type="radio" name="regulariteRessources" value="Préfère ne pas répondre"> Préfère ne pas répondre</label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>6. Combien de personnes contribuent habituellement aux dépenses du foyer ?</label>
+      <div class="options" data-group="contributeurs">
+        <label class="option"><input type="radio" name="contributeurs" value="Aucune"> Aucune</label>
+        <label class="option"><input type="radio" name="contributeurs" value="1"> 1</label>
+        <label class="option"><input type="radio" name="contributeurs" value="2"> 2</label>
+        <label class="option"><input type="radio" name="contributeurs" value="3 ou plus"> 3 ou plus</label>
+        <label class="option"><input type="radio" name="contributeurs" value="Préfère ne pas répondre"> Préfère ne pas répondre</label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>7. Le foyer reçoit-il déjà une aide régulière ?</label>
+      <div class="options" data-group="aideReguliere">
+        <label class="option"><input type="radio" name="aideReguliere" value="Oui"> Oui</label>
+        <label class="option"><input type="radio" name="aideReguliere" value="Non"> Non</label>
+        <label class="option"><input type="radio" name="aideReguliere" value="De façon occasionnelle"> Occasionnelle</label>
+        <label class="option"><input type="radio" name="aideReguliere" value="Préfère ne pas répondre"> Préfère ne pas répondre</label>
+      </div>
+    </div>
+
+    <!-- ========== D. LOGEMENT ========== -->
+    <div class="section-title">D. Conditions de logement et accès aux services</div>
+
+    <div class="form-group">
+      <label>8. Le foyer est principalement :</label>
+      <div class="options" data-group="statutLogement">
+        <label class="option"><input type="radio" name="statutLogement" value="Propriétaire"> Propriétaire</label>
+        <label class="option"><input type="radio" name="statutLogement" value="Locataire"> Locataire</label>
+        <label class="option"><input type="radio" name="statutLogement" value="Hébergé chez un proche"> Hébergé chez un proche</label>
+        <label class="option"><input type="radio" name="statutLogement" value="Logement provisoire / autre"> Provisoire / autre</label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>9. Comment décririez-vous l'état général du logement ?</label>
+      <div class="options" data-group="etatLogement">
+        <label class="option"><input type="radio" name="etatLogement" value="Correct / stable"> Correct / stable</label>
+        <label class="option"><input type="radio" name="etatLogement" value="Modeste mais habitable"> Modeste mais habitable</label>
+        <label class="option"><input type="radio" name="etatLogement" value="Dégradé"> Dégradé</label>
+        <label class="option"><input type="radio" name="etatLogement" value="Précaire / provisoire"> Précaire / provisoire</label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>10. Le foyer a-t-il habituellement accès à :</label>
+      <div class="options" data-group="accesServices" data-multi="true">
+        <label class="option"><input type="checkbox" name="accesServices" value="Eau potable / traitée"> Eau potable / traitée</label>
+        <label class="option"><input type="checkbox" name="accesServices" value="Électricité"> Électricité</label>
+        <label class="option"><input type="checkbox" name="accesServices" value="Installations sanitaires"> Installations sanitaires</label>
+        <label class="option"><input type="checkbox" name="accesServices" value="Aucun de ces services régulièrement"> Aucun de ces services</label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>11. Le logement est-il actuellement menacé (expulsion, destruction, intempéries, autre) ?</label>
+      <div class="options" data-group="menaceLogement">
+        <label class="option"><input type="radio" name="menaceLogement" value="Oui"> Oui</label>
+        <label class="option"><input type="radio" name="menaceLogement" value="Non"> Non</label>
+        <label class="option"><input type="radio" name="menaceLogement" value="Ne sait pas / préfère ne pas répondre"> Ne sait pas / préfère ne pas répondre</label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Si oui, précisez brièvement :</label>
+      <textarea id="menaceDetails"></textarea>
+    </div>
+
+    <!-- ========== E. BESOINS ========== -->
+    <div class="section-title">E. Besoins prioritaires exprimés</div>
+
+    <div class="form-group">
+      <label>12. Parmi les besoins suivants, lesquels sont les plus urgents ? <span class="hint">(Choisir jusqu'à trois)</span></label>
+      <div class="options" data-group="besoins" data-multi="true" data-max="3">
+        <label class="option"><input type="checkbox" name="besoins" value="Aliments de base"> Aliments de base</label>
+        <label class="option"><input type="checkbox" name="besoins" value="Eau potable"> Eau potable</label>
+        <label class="option"><input type="checkbox" name="besoins" value="Produits d'hygiène"> Produits d'hygiène</label>
+        <label class="option"><input type="checkbox" name="besoins" value="Vêtements / chaussures"> Vêtements / chaussures</label>
+        <label class="option"><input type="checkbox" name="besoins" value="Articles pour bébé"> Articles pour bébé</label>
+        <label class="option"><input type="checkbox" name="besoins" value="Fournitures scolaires"> Fournitures scolaires</label>
+        <label class="option"><input type="checkbox" name="besoins" value="Literie / couvertures"> Literie / couvertures</label>
+        <label class="option"><input type="checkbox" name="besoins" value="Articles ménagers"> Articles ménagers</label>
+      </div>
+      <input type="text" id="besoinsAutre" placeholder="Autre (précisez)" style="margin-top:8px;">
+      <p class="hint" id="besoinsHint">Maximum 3 choix.</p>
+    </div>
+
+    <div class="form-group">
+      <label>13. Quel est le besoin le plus urgent aujourd'hui ?</label>
+      <textarea id="besoinUrgent" placeholder="Description libre"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>14. Y a-t-il une information importante que la personne souhaite partager ?</label>
+      <textarea id="infoImportante"></textarea>
+    </div>
+
+    <!-- ========== F. OBSERVATION ========== -->
+    <div class="section-title">F. Observation factuelle et accord</div>
+
+    <div class="form-group">
+      <label>15. Éléments observés directement par l'équipe <span class="hint">(sans jugement ni supposition)</span> :</label>
+      <textarea id="observation" rows="3"></textarea>
+    </div>
+
+    <div class="consent-box">
+      <label>16. La personne accepte-t-elle que ces informations soient utilisées uniquement par NDi pour évaluer et organiser cette action ? <span class="required">*</span></label>
+      <div class="options" data-group="consentement" style="margin-top:8px;">
+        <label class="option"><input type="radio" name="consentement" value="Oui" required> Oui</label>
+        <label class="option"><input type="radio" name="consentement" value="Non"> Non</label>
+      </div>
+    </div>
+
+    <div class="warning">
+      ⚠️ <strong>Rappel :</strong> ne pas diffuser les informations, photos ou détails personnels sans consentement distinct. Ne pas promettre une aide ou un montant non approuvé.
+    </div>
+
+    <!-- BOUTONS -->
     <button type="submit" class="btn-whatsapp">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
         <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
       </svg>
-      Envoyer via WhatsApp
+      Envoyer la fiche via WhatsApp
     </button>
     <button type="button" class="btn-reset" onclick="resetForm()">🔄 Réinitialiser</button>
   </form>
 
-  <p class="footer">NDi © 2026 — Collecte de données</p>
+  <p class="footer">
+    NDi — Christmas Deal | Bati Lanmou<br>
+    Document confidentiel – usage interne
+  </p>
 </div>
 
 <script>
 /* ============================================
-   ⚙️ CONFIGURATION — NUMÉRO WHATSAPP NDi
-   Format international sans + ni espaces
+   ⚙️ CONFIGURATION
    ============================================ */
 const WHATSAPP_NUMBER = "50938106339"; // +509 38 10 6339
 
 /* ============================================
-   FONCTIONS UI
+   UI : style des options cochées
    ============================================ */
-function toggleJeunes() {
-  const val = document.getElementById('aDesJeunes').value;
-  document.getElementById('blocJeunes').style.display = (val === 'Oui') ? 'block' : 'none';
+document.querySelectorAll('.option input').forEach(inp => {
+  inp.addEventListener('change', () => {
+    const parent = inp.closest('.option');
+    if (inp.type === 'radio') {
+      // retirer style sur les autres du même groupe
+      document.querySelectorAll(`input[name="${inp.name}"]`).forEach(r => {
+        r.closest('.option').classList.toggle('checked', r.checked);
+      });
+    } else {
+      parent.classList.toggle('checked', inp.checked);
+      // limite max si défini
+      const group = inp.closest('.options');
+      const max = parseInt(group.dataset.max || 0);
+      if (max) {
+        const checked = group.querySelectorAll('input:checked');
+        if (checked.length > max) {
+          inp.checked = false;
+          parent.classList.remove('checked');
+          alert(`Maximum ${max} choix autorisés pour cette question.`);
+        }
+      }
+    }
+  });
+});
+
+/* ============================================
+   Helpers
+   ============================================ */
+function getRadio(name) {
+  const el = document.querySelector(`input[name="${name}"]:checked`);
+  return el ? el.value : '';
 }
 
-function calculTotalJeunes() {
-  const nbJeunes = parseInt(document.getElementById('nbJeunes').value) || 0;
-  const bebe = parseInt(document.getElementById('bebe').value) || 0;
-  const enfant = parseInt(document.getElementById('enfant').value) || 0;
-  const ado = parseInt(document.getElementById('ado').value) || 0;
-  const jeuneAdulte = parseInt(document.getElementById('jeuneAdulte').value) || 0;
+function getChecks(name) {
+  return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`))
+    .map(e => e.value);
+}
 
-  const totalTranches = bebe + enfant + ado + jeuneAdulte;
-  const hint = document.getElementById('jeunesHint');
-
-  if (totalTranches > 0 && totalTranches !== nbJeunes) {
-    hint.textContent = `⚠️ Total tranches = ${totalTranches}, mais total déclaré = ${nbJeunes}`;
-    hint.style.color = '#e53935';
-  } else {
-    hint.textContent = 'Le total des tranches doit correspondre au nombre total de jeunes.';
-    hint.style.color = '#888';
-  }
+function v(id) {
+  const el = document.getElementById(id);
+  return el ? el.value.trim() : '';
 }
 
 function resetForm() {
   document.getElementById('dataForm').reset();
-  document.getElementById('blocJeunes').style.display = 'none';
-  document.getElementById('jeunesHint').textContent = 'Le total des tranches doit correspondre au nombre total de jeunes.';
-  document.getElementById('jeunesHint').style.color = '#888';
+  document.querySelectorAll('.option').forEach(o => o.classList.remove('checked'));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 /* ============================================
-   SOUMISSION → WHATSAPP
+   SOUMISSION → WhatsApp
    ============================================ */
 document.getElementById('dataForm').addEventListener('submit', function(e) {
   e.preventDefault();
 
-  const data = {
-    nom: document.getElementById('nom').value.trim(),
-    prenom: document.getElementById('prenom').value.trim(),
-    age: document.getElementById('age').value,
-    sexe: document.getElementById('sexe').value,
-    origine: document.getElementById('origine').value.trim(),
-    zone: document.getElementById('zone').value.trim(),
-    secteur: document.getElementById('secteur').value.trim(),
-    personnesMaison: document.getElementById('personnesMaison').value,
-    statutLogement: document.getElementById('statutLogement').value
-  };
-
-  const aDesJeunes = document.getElementById('aDesJeunes').value;
-  let blocJeunesTxt = '';
-
-  if (aDesJeunes === 'Oui') {
-    const nbJeunes = document.getElementById('nbJeunes').value || '0';
-    const bebe = document.getElementById('bebe').value || '0';
-    const enfant = document.getElementById('enfant').value || '0';
-    const ado = document.getElementById('ado').value || '0';
-    const jeuneAdulte = document.getElementById('jeuneAdulte').value || '0';
-    const nbFilles = document.getElementById('nbFilles').value || '0';
-    const nbGarcons = document.getElementById('nbGarcons').value || '0';
-
-    blocJeunesTxt =
-`
-• Présence de jeunes : Oui
-• Nombre total de jeunes (0–25 ans) : ${nbJeunes}
-   - Bébés (0–2) : ${bebe}
-   - Enfants (3–12) : ${enfant}
-   - Ados (13–17) : ${ado}
-   - Jeunes adultes (18–25) : ${jeuneAdulte}
-   - Filles : ${nbFilles}
-   - Garçons : ${nbGarcons}`;
-  } else {
-    blocJeunesTxt = `\n• Présence de jeunes : Non`;
+  // Vérification consentement
+  if (!getRadio('consentement')) {
+    alert("Veuillez indiquer le consentement (question 16) avant l'envoi.");
+    return;
   }
+
+  const sources = getChecks('sourcesRessources');
+  const services = getChecks('accesServices');
+  const besoins = getChecks('besoins');
 
   const message =
 `📋 *NDi — FICHE DE COLLECTE*
+_Christmas Deal · Bati Lanmou_
 
-👤 *IDENTITÉ*
-• Nom : ${data.nom}
-• Prénom : ${data.prenom}
-• Âge : ${data.age} ans
-• Sexe : ${data.sexe}
+━━━━━━━━━━━━━━━━
+*CODE DOSSIER :* ${v('codeDossier') || '—'}
+*Date de visite :* ${v('dateVisite') || '—'}
+━━━━━━━━━━━━━━━━
 
-📍 *LOCALISATION*
-• Originaire de : ${data.origine}
-• Zone / Localité : ${data.zone}
-• Secteur d'activité : ${data.secteur}
+🪪 *A. IDENTIFICATION*
+• Personne rencontrée : ${v('nomRencontre') || '—'}
+• Téléphone : ${v('telephone') || '—'}
+• Localité / quartier : ${v('localite') || '—'}
+• Adresse / repère : ${v('adresse') || '—'}
+• Enquêteur : ${v('enqueteur') || '—'}
+• Lien avec le foyer : ${v('lienFoyer') || '—'}
 
-🏠 *FOYER*
-• Personnes dans la maison : ${data.personnesMaison}${blocJeunesTxt}
-• Statut du logement : ${data.statutLogement}
+👨‍👩‍👧‍👦 *B. COMPOSITION DU FOYER*
+• Nb personnes : ${getRadio('nbPersonnes') || '—'}
+• Enfants 0–5 ans : ${v('enfants0_5') || '0'}
+• Enfants 6–17 ans : ${v('enfants6_17') || '0'}
+• Adultes : ${v('adultes') || '0'}
+• Personnes 60 ans ou + : ${v('seniors') || '0'}
+• Aide quotidienne nécessaire : ${getRadio('aideQuotidienne') || '—'}
+${v('aideDetails') ? '  ↳ ' + v('aideDetails') : ''}
 
-───────────────
-🕒 ${new Date().toLocaleString('fr-FR')}`;
+💰 *C. RESSOURCES*
+• Sources : ${sources.length ? sources.join(', ') : '—'}${v('sourcesAutre') ? ', ' + v('sourcesAutre') : ''}
+• Régularité : ${getRadio('regulariteRessources') || '—'}
+• Contributeurs aux dépenses : ${getRadio('contributeurs') || '—'}
+• Reçoit déjà une aide : ${getRadio('aideReguliere') || '—'}
+
+🏠 *D. LOGEMENT & SERVICES*
+• Statut : ${getRadio('statutLogement') || '—'}
+• État : ${getRadio('etatLogement') || '—'}
+• Accès : ${services.length ? services.join(', ') : '—'}
+• Menace actuelle : ${getRadio('menaceLogement') || '—'}
+${v('menaceDetails') ? '  ↳ ' + v('menaceDetails') : ''}
+
+🎯 *E. BESOINS PRIORITAIRES*
+• Besoins urgents : ${besoins.length ? besoins.join(', ') : '—'}${v('besoinsAutre') ? ', ' + v('besoinsAutre') : ''}
+• Besoin le plus urgent : ${v('besoinUrgent') || '—'}
+• Info importante : ${v('infoImportante') || '—'}
+
+👁️ *F. OBSERVATION*
+• Observation terrain : ${v('observation') || '—'}
+• Consentement : ${getRadio('consentement') || '—'}
+
+━━━━━━━━━━━━━━━━
+🕒 Envoyé le : ${new Date().toLocaleString('fr-FR')}
+🔒 _Document confidentiel – usage interne NDi_`;
 
   const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
   window.open(url, '_blank');
 });
 
 /* ============================================
-   PWA : enregistrement du Service Worker
+   PWA Service Worker
    ============================================ */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
@@ -384,4 +628,4 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 </body>
- </html>
+</html>
